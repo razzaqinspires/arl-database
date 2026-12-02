@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/razzaqinspires/arl-database/schemas/profile.schema.json",
+  "title": "ARL Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "username",
+    "displayName",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "username": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.-]{3,30}$"
+    },
+    "displayName": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "bio": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "avatar": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "website": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
